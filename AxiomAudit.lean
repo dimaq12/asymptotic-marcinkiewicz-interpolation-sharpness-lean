@@ -1,0 +1,182 @@
+import AsymptoticMarcinkiewicz
+
+-- WeakNorm (31 declarations)
+#print axioms AsymptoticMarcinkiewicz.tail
+#print axioms AsymptoticMarcinkiewicz.weakFun
+#print axioms AsymptoticMarcinkiewicz.weakNorm
+#print axioms AsymptoticMarcinkiewicz.Endpoint
+#print axioms AsymptoticMarcinkiewicz.Endpoint.filter
+#print axioms AsymptoticMarcinkiewicz.lowerLimit
+#print axioms AsymptoticMarcinkiewicz.upperLimit
+#print axioms AsymptoticMarcinkiewicz.neBot_filter
+#print axioms AsymptoticMarcinkiewicz.Endpoint.eventually_pos
+#print axioms AsymptoticMarcinkiewicz.Endpoint.tendsto_mul
+#print axioms AsymptoticMarcinkiewicz.weakFun_le_weakNorm
+#print axioms AsymptoticMarcinkiewicz.lowerLimit_le_upperLimit
+#print axioms AsymptoticMarcinkiewicz.upperLimit_le_weakNorm
+#print axioms AsymptoticMarcinkiewicz.tail_antitone
+#print axioms AsymptoticMarcinkiewicz.tail_le_of_weakFun_le
+#print axioms AsymptoticMarcinkiewicz.weakFun_le_of_tail_le
+#print axioms AsymptoticMarcinkiewicz.lintegral_Ioc_rpow
+#print axioms AsymptoticMarcinkiewicz.lintegral_Ioi_rpow
+#print axioms AsymptoticMarcinkiewicz.high
+#print axioms AsymptoticMarcinkiewicz.low
+#print axioms AsymptoticMarcinkiewicz.high_add_low
+#print axioms AsymptoticMarcinkiewicz.aestronglyMeasurable_high
+#print axioms AsymptoticMarcinkiewicz.aestronglyMeasurable_low
+#print axioms AsymptoticMarcinkiewicz.enorm_high
+#print axioms AsymptoticMarcinkiewicz.enorm_low
+#print axioms AsymptoticMarcinkiewicz.tail_high_le
+#print axioms AsymptoticMarcinkiewicz.tail_low_le
+#print axioms AsymptoticMarcinkiewicz.tail_low_eq_zero
+#print axioms AsymptoticMarcinkiewicz.lintegral_enorm_rpow
+#print axioms AsymptoticMarcinkiewicz.lintegral_high_le
+#print axioms AsymptoticMarcinkiewicz.lintegral_low_le
+
+-- Core (17 declarations)
+#print axioms AsymptoticMarcinkiewicz.theta
+#print axioms AsymptoticMarcinkiewicz.splitConst
+#print axioms AsymptoticMarcinkiewicz.lt_toReal
+#print axioms AsymptoticMarcinkiewicz.theta_pos
+#print axioms AsymptoticMarcinkiewicz.theta_lt_one
+#print axioms AsymptoticMarcinkiewicz.splitConst_nonneg
+#print axioms AsymptoticMarcinkiewicz.SplitBound
+#print axioms AsymptoticMarcinkiewicz.SplitBound.apply
+#print axioms AsymptoticMarcinkiewicz.weakFun_mul_le
+#print axioms AsymptoticMarcinkiewicz.balance
+#print axioms AsymptoticMarcinkiewicz.SplitBound.lowerLimit_le
+#print axioms AsymptoticMarcinkiewicz.SplitBound.weakNorm_le
+#print axioms AsymptoticMarcinkiewicz.enorm_high_le
+#print axioms AsymptoticMarcinkiewicz.enorm_low_le
+#print axioms AsymptoticMarcinkiewicz.lintegral_rpow_le_add
+#print axioms AsymptoticMarcinkiewicz.upperLimit_le_of_eventually
+#print axioms AsymptoticMarcinkiewicz.SplitBound.upperLimit_le
+
+-- Interpolation (19 declarations)
+#print axioms AsymptoticMarcinkiewicz.weakNormE
+#print axioms AsymptoticMarcinkiewicz.IsWeakType
+#print axioms AsymptoticMarcinkiewicz.IsQuasiSublinear
+#print axioms AsymptoticMarcinkiewicz.interpConst
+#print axioms AsymptoticMarcinkiewicz.interpConst_ne_top
+#print axioms AsymptoticMarcinkiewicz.tail_le_add
+#print axioms AsymptoticMarcinkiewicz.tail_le_of_weakNorm_le
+#print axioms AsymptoticMarcinkiewicz.IsWeakType.tail_le
+#print axioms AsymptoticMarcinkiewicz.tail_eq_zero_of_essSup_le
+#print axioms AsymptoticMarcinkiewicz.IsWeakType.tail_eq_zero
+#print axioms AsymptoticMarcinkiewicz.enorm_low_le_ofReal
+#print axioms AsymptoticMarcinkiewicz.tail_operator_le
+#print axioms AsymptoticMarcinkiewicz.memLp_high
+#print axioms AsymptoticMarcinkiewicz.memLp_low
+#print axioms AsymptoticMarcinkiewicz.splitBound_of_weakType
+#print axioms AsymptoticMarcinkiewicz.lowerLimit_interpolation
+#print axioms AsymptoticMarcinkiewicz.upperLimit_interpolation
+#print axioms AsymptoticMarcinkiewicz.weakNorm_interpolation
+#print axioms AsymptoticMarcinkiewicz.le_of_le_rpow_mul
+
+-- Quotient (13 declarations)
+#print axioms AsymptoticMarcinkiewicz.upperLimit_le_of_le_add
+#print axioms AsymptoticMarcinkiewicz.upperLimit_zero_eq_zero
+#print axioms AsymptoticMarcinkiewicz.upperLimit_infty_eq_zero
+#print axioms AsymptoticMarcinkiewicz.farPart
+#print axioms AsymptoticMarcinkiewicz.nearPart
+#print axioms AsymptoticMarcinkiewicz.farPart_add_nearPart
+#print axioms AsymptoticMarcinkiewicz.weakNorm_low_le
+#print axioms AsymptoticMarcinkiewicz.weakNorm_high_le
+#print axioms AsymptoticMarcinkiewicz.weakNorm_farPart_le
+#print axioms AsymptoticMarcinkiewicz.exists_nearPart_le
+#print axioms AsymptoticMarcinkiewicz.upperLimit_farPart
+#print axioms AsymptoticMarcinkiewicz.quotient_eq_upperLimit
+#print axioms AsymptoticMarcinkiewicz.upperLimit_le_mul_of_bound
+
+-- Model (23 declarations)
+#print axioms AsymptoticMarcinkiewicz.halfLine
+#print axioms AsymptoticMarcinkiewicz.sigmaFinite_halfLine
+#print axioms AsymptoticMarcinkiewicz.profile
+#print axioms AsymptoticMarcinkiewicz.gauge
+#print axioms AsymptoticMarcinkiewicz.lt_rpow_neg_iff
+#print axioms AsymptoticMarcinkiewicz.lt_profile_iff
+#print axioms AsymptoticMarcinkiewicz.halfLine_profile
+#print axioms AsymptoticMarcinkiewicz.profile_pos
+#print axioms AsymptoticMarcinkiewicz.measurable_profile
+#print axioms AsymptoticMarcinkiewicz.gauge_nonneg
+#print axioms AsymptoticMarcinkiewicz.gauge_mono
+#print axioms AsymptoticMarcinkiewicz.gauge_le_rpow_left
+#print axioms AsymptoticMarcinkiewicz.gauge_le_rpow_right
+#print axioms AsymptoticMarcinkiewicz.model
+#print axioms AsymptoticMarcinkiewicz.halfLine_section
+#print axioms AsymptoticMarcinkiewicz.tail_model
+#print axioms AsymptoticMarcinkiewicz.weakNorm_model_le
+#print axioms AsymptoticMarcinkiewicz.model_weakType_left
+#print axioms AsymptoticMarcinkiewicz.model_weakType_right
+#print axioms AsymptoticMarcinkiewicz.isQuasiSublinear_of_linear
+#print axioms AsymptoticMarcinkiewicz.tail_le_tail_model
+#print axioms AsymptoticMarcinkiewicz.gauge_mul_le_tail_model
+#print axioms AsymptoticMarcinkiewicz.le_weakFun_model
+
+-- Sharpness (21 declarations)
+#print axioms AsymptoticMarcinkiewicz.IsLacunary
+#print axioms AsymptoticMarcinkiewicz.exists_between_powers
+#print axioms AsymptoticMarcinkiewicz.IsLacunary.weakFun_eq
+#print axioms AsymptoticMarcinkiewicz.IsLacunary.weakFun_le_one
+#print axioms AsymptoticMarcinkiewicz.IsLacunary.inv_le_weakFun
+#print axioms AsymptoticMarcinkiewicz.IsLacunary.one_le_weakNorm
+#print axioms AsymptoticMarcinkiewicz.IsLacunary.lowerLimit_eq
+#print axioms AsymptoticMarcinkiewicz.IsLacunary.le_lowerLimit_model
+#print axioms AsymptoticMarcinkiewicz.step
+#print axioms AsymptoticMarcinkiewicz.measurable_step
+#print axioms AsymptoticMarcinkiewicz.lt_iff_le_of_zpow
+#print axioms AsymptoticMarcinkiewicz.isLacunary_step
+#print axioms AsymptoticMarcinkiewicz.weakNorm_step
+#print axioms AsymptoticMarcinkiewicz.lowerLimit_step
+#print axioms AsymptoticMarcinkiewicz.le_lowerLimit_model_step
+#print axioms AsymptoticMarcinkiewicz.exists_base
+#print axioms AsymptoticMarcinkiewicz.theta_optimal
+#print axioms AsymptoticMarcinkiewicz.stepSeq
+#print axioms AsymptoticMarcinkiewicz.isLacunary_stepSeq
+#print axioms AsymptoticMarcinkiewicz.weakNorm_stepSeq
+#print axioms AsymptoticMarcinkiewicz.theta_optimal_sequence
+
+-- ApproxNumbers (22 declarations)
+#print axioms AsymptoticMarcinkiewicz.approxNumber
+#print axioms AsymptoticMarcinkiewicz.nonempty_rank_le
+#print axioms AsymptoticMarcinkiewicz.approxNumber_nonneg
+#print axioms AsymptoticMarcinkiewicz.approxNumber_le
+#print axioms AsymptoticMarcinkiewicz.approxNumber_antitone
+#print axioms AsymptoticMarcinkiewicz.approxNumber_le_norm
+#print axioms AsymptoticMarcinkiewicz.isCompactOperator_of_rank_le
+#print axioms AsymptoticMarcinkiewicz.isCompactOperator_of_approxNumber
+#print axioms AsymptoticMarcinkiewicz.norm_sum_sq_of_orthogonal
+#print axioms AsymptoticMarcinkiewicz.pairwise_basis
+#print axioms AsymptoticMarcinkiewicz.norm_basis
+#print axioms AsymptoticMarcinkiewicz.opNorm_le_of_orthogonal
+#print axioms AsymptoticMarcinkiewicz.le_approxNumber
+#print axioms AsymptoticMarcinkiewicz.cut
+#print axioms AsymptoticMarcinkiewicz.cut_basis
+#print axioms AsymptoticMarcinkiewicz.rank_cut_le
+#print axioms AsymptoticMarcinkiewicz.orthogonal_cut
+#print axioms AsymptoticMarcinkiewicz.orthogonal_sub_cut
+#print axioms AsymptoticMarcinkiewicz.approxNumber_card_le
+#print axioms AsymptoticMarcinkiewicz.lt_approxNumber_iff
+#print axioms AsymptoticMarcinkiewicz.exists_eigenbasis
+#print axioms AsymptoticMarcinkiewicz.exists_orthogonal_basis
+
+-- Schatten (19 declarations)
+#print axioms AsymptoticMarcinkiewicz.scaled
+#print axioms AsymptoticMarcinkiewicz.exists_count
+#print axioms AsymptoticMarcinkiewicz.weakFun_count
+#print axioms AsymptoticMarcinkiewicz.weakFun_le_scaled
+#print axioms AsymptoticMarcinkiewicz.weakNorm_le_scaled
+#print axioms AsymptoticMarcinkiewicz.eventually_const_mul_lt
+#print axioms AsymptoticMarcinkiewicz.upperLimit_le_scaled
+#print axioms AsymptoticMarcinkiewicz.lowerLimit_le_scaled
+#print axioms AsymptoticMarcinkiewicz.tendsto_zero_of_scaled
+#print axioms AsymptoticMarcinkiewicz.schattenNorm
+#print axioms AsymptoticMarcinkiewicz.MemSchatten
+#print axioms AsymptoticMarcinkiewicz.schattenWeakNorm
+#print axioms AsymptoticMarcinkiewicz.IsSchattenWeakType
+#print axioms AsymptoticMarcinkiewicz.IsSchattenQuasiSublinear
+#print axioms AsymptoticMarcinkiewicz.tail_approxNumber
+#print axioms AsymptoticMarcinkiewicz.schattenNorm_eq
+#print axioms AsymptoticMarcinkiewicz.isCompactOperator_of_schattenWeakNorm
+#print axioms AsymptoticMarcinkiewicz.splitBound_schatten
+#print axioms AsymptoticMarcinkiewicz.schatten_interpolation

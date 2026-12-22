@@ -1,0 +1,28 @@
+{
+  "title": "Asymptotic Marcinkiewicz interpolation: linear bounds for upper limits and optimal exponents for lower limits",
+  "description": "<p>Paper and Lean 4 formalisation. T. Hytönen (arXiv:2609.30961) proved a version of the Marcinkiewicz interpolation theorem for the lower and upper limits of t μ(|f|>t)^(1/p) as t tends to zero or infinity. It is proved here that the bound for upper limits is linear for all quasi-sublinear operators of weak types (q,q) and (r,r), 0&lt;q&lt;p&lt;r≤∞, and both limits; this was known for linear operators and for r=∞, t→∞. It is also proved that the exponent (p-q)(r-p)/(p(r-q)) in the bound for lower limits is optimal for all these parameters and both limits, even for linear operators; this was known for q=1, r=∞. The bounds are also proved for operators on Schatten classes. All numbered statements other than the remarks are formalised in Lean 4 with Mathlib. The commutator results of arXiv:2609.30961 are not treated.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Serikov, Dmitry"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Marcinkiewicz interpolation theorem",
+    "weak Lebesgue spaces",
+    "quasi-sublinear operators",
+    "Schatten classes",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2609.30961",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

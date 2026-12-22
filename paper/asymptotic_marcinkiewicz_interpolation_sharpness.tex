@@ -1,0 +1,418 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Asymptotic Marcinkiewicz interpolation: linear bounds for upper limits and optimal exponents for lower limits},
+  pdfauthor={Dmitry Serikov}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\leannote}[1]{\par\smallskip\noindent{\footnotesize\raggedright Lean: #1.\par}\smallskip}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ip}[1]{\langle#1\rangle}
+\newcommand{\lo}{\underline{L}}
+\newcommand{\up}{\overline{L}}
+\DeclareMathOperator{\rank}{rank}
+
+\title[Asymptotic Marcinkiewicz interpolation]{Asymptotic Marcinkiewicz interpolation: linear bounds for upper limits and optimal exponents for lower limits}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\subjclass[2020]{Primary 46B70; Secondary 46E30, 47B10, 68V20}
+\keywords{Marcinkiewicz interpolation theorem, weak Lebesgue spaces, quasi-sublinear operators, lower and upper limits, Schatten classes}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+Hyt\"onen recently proved a version of the Marcinkiewicz interpolation theorem in which the supremum of $\lambda\,\mu(\abs f>\lambda)^{1/p}$ is replaced by its lower or upper limit as $\lambda\to0$ or $\lambda\to\infty$. For quasi-sublinear operators of weak types $(q,q)$ and $(r,r)$, $0<q<p<r\le\infty$, the bound for lower limits involves a power $\theta=\frac{(p-q)(r-p)}{p(r-q)}$ of the lower limit of $f$; the bound for upper limits involves a power $\Theta$, which can be taken equal to one if the operator is linear, or if $r=\infty$ and $\lambda\to\infty$. We show that the bound for upper limits is linear, that is, $\Theta=1$, for all quasi-sublinear operators, all exponents and both limits. We also show that $\theta$ is optimal for all $0<q<p<r\le\infty$ and both limits, even for linear operators; this was known for $q=1$, $r=\infty$. The examples are given by one explicit linear operator for each pair $(q,r)$, whose distribution function dominates, up to a change of the level by a constant factor, that of every other operator with the same normalisation. The positive results are also proved for operators on Schatten classes. All numbered statements other than the remarks are verified in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection*{The question}
+Let $(X,\mu)$ and $(Y,\nu)$ be measure spaces and $0<p<\infty$. For a function $f$ on $X$ put
+\[
+\norm f_{p,\infty}=\sup_{\lambda>0}\lambda\,\mu(\abs f>\lambda)^{1/p},\quad
+\lo_\omega(f)=\liminf_{\lambda\to\omega}\lambda\,\mu(\abs f>\lambda)^{1/p},\quad
+\up_\omega(f)=\limsup_{\lambda\to\omega}\lambda\,\mu(\abs f>\lambda)^{1/p},
+\]
+where $\omega\in\{0,\infty\}$. Let $0<q<p<r\le\infty$ and
+\begin{equation}\label{eq:theta}
+\theta=\theta(q,p,r)=\frac{(p-q)(r-p)}{p(r-q)}\quad\text{for }r<\infty,\qquad \theta=\frac{p-q}p\quad\text{for }r=\infty .
+\end{equation}
+In connection with the spectral asymptotics of commutators, Hyt\"onen \cite[Theorem~3.1]{Hy26} proved the following. If $T$ is quasi-sublinear, that is, $\abs{T(f+g)}\le K(\abs{Tf}+\abs{Tg})$, and bounded from $L^q(\mu)$ to $L^{q,\infty}(\nu)$ and from $L^r(\mu)$ to $L^{r,\infty}(\nu)$, with $L^{\infty,\infty}=L^\infty$, then for $f\in L^{p,\infty}(\mu)$
+\begin{align}
+\lo_\omega(Tf)&\lesssim\lo_\omega(f)^{\theta}\,\norm f_{p,\infty}^{1-\theta},\label{eq:H1}\\
+\up_\omega(Tf)&\lesssim\up_\omega(f)^{\Theta(\omega)}\,\norm f_{p,\infty}^{1-\Theta(\omega)},\label{eq:H2}
+\end{align}
+with $\Theta(0)=\frac{(p-q)r}{p(r-q)}$ and $\Theta(\infty)=\frac{r-p}{r-q}$, to be read as $\frac{p-q}p$ and $1$ for $r=\infty$. If $T$ is linear, one can take $\Theta(\omega)=1$. Thus the linear form of \eqref{eq:H2} was available if $T$ is linear or if $r=\omega=\infty$. As for \eqref{eq:H1}, it is shown in \cite[Example~3.22]{Hy26} that for the Hardy operator, with $q=1$ and $r=\infty$, the exponent $\theta=1-\frac1p$ is the best possible, and it is remarked \cite[Remark~3.5]{Hy26} that the sharpness of the exponents for other values of the parameters had not been explored at the time of writing.
+
+\subsection*{Results}
+We treat both points. The upper limits behave linearly without any additional assumption.
+
+\begin{theorem}\label{thm:upper}
+Let $0<q<p<r\le\infty$, let $T$ be quasi-sublinear with constant $K$, and of weak types $(q,q)$ and $(r,r)$ with constants $M_q$ and $M_r$. For every $f\in L^{p,\infty}(\mu)$ and $\omega\in\{0,\infty\}$
+\[
+\up_\omega(Tf)\le C\,\up_\omega(f),\qquad C=2K\,c^{1/p},
+\]
+where
+\begin{equation}\label{eq:const}
+c=\frac{p}{p-q}M_q^q+\frac r{r-p}M_r^r\quad(r<\infty),\qquad c=\frac p{p-q}M_q^q\max(1,M_r)^{p-q}\quad(r=\infty).
+\end{equation}
+\end{theorem}
+\leannote{\lean{upperLimit_interpolation}}
+
+The exponent one is the largest possible in \eqref{eq:H2}, already for the identity (Remark~\ref{rem:one}). In particular, the exponents $\Theta(\omega)<1$ in \eqref{eq:H2} are never optimal. We do not optimise the constant in \eqref{eq:const}: applying the theorem to $\lambda T$ and minimising over $\lambda>0$ gives the scaling-invariant dependence $M_q^{1-\eta}M_r^\eta$, with $\eta=\frac{r(p-q)}{p(r-q)}$ for $r<\infty$ and $\eta=1-\frac qp$ for $r=\infty$.
+
+\begin{theorem}\label{thm:sharp}
+For all $0<q<r\le\infty$ there is a linear operator $S$ from the functions on $(0,\infty)$ to the functions on $(0,\infty)^2$, both with Lebesgue measure, which is of weak types $(q,q)$ and $(r,r)$ with constants one and has the following property. For every $p\in(q,r)$, both $\omega\in\{0,\infty\}$, every $\theta'>\theta(q,p,r)$ and every $C<\infty$ there is a measurable function $f$ with $\norm f_{p,\infty}=1$ and
+\[
+\lo_\omega(Sf)>C\,\lo_\omega(f)^{\theta'}\norm f_{p,\infty}^{1-\theta'} .
+\]
+\end{theorem}
+\leannote{\lean{theta_optimal}}
+
+So \eqref{eq:H1} is optimal for every triple $0<q<p<r\le\infty$, in the sense that no larger exponent is possible in an inequality of this form with a constant independent of $f$. For an individual operator a larger exponent may be admissible: for the identity one can take $\theta=1$.
+
+The operator is $Sf(x,y)=\min(y^{-1/q},y^{-1/r})f(x)$. Moreover, $S$ is extremal: by Proposition~\ref{prop:extremal} the distribution function of $Tf$ is dominated by that of $Sf$ for every normalised $T$, up to the factor $2K$ in the level.
+
+\subsection*{Comparison with the proof in \texorpdfstring{\cite{Hy26}}{[Hy26]}}
+The proof of \eqref{eq:H1} below is that of \cite{Hy26}, with explicit constants. The linear form of \eqref{eq:H2} is obtained in \cite{Hy26} for linear $T$ from the induced operator between the quotients $L^{p,\infty}/L^{p,\infty}_\omega$, where $L^{p,\infty}_\omega=\{f\in L^{p,\infty}:\up_\omega(f)=0\}$. The observation used here is elementary. The identity of $\up_\omega$ with the quotient quasi-norm \cite[Lemma~3.18]{Hy26} is realised by truncations of $f$ at a fixed height, and to compare $Tf$ with the image of a truncation one needs quasi-sublinearity only for this single decomposition. We carry this out in two ways: directly in the estimate of the truncations (Section~\ref{sec:proof}), and through the quotient (Section~\ref{sec:quotient}), which gives the constant $K\norm T_{L^{p,\infty}\to L^{p,\infty}}$.
+
+In \cite{Hy26} the interpolation theorem is applied to commutators through \eqref{eq:H1} for operators on Schatten classes, and it is noted there that for this purpose any $\theta>0$ is sufficient. We do not improve the results of \cite{Hy26} on commutators and we do not formalise them.
+
+\subsection*{Prior work}
+The interpolation theorem for suprema is classical; see \cite[Theorem~2.2.3]{HNVW1}. A version of the identity for the quotient quasi-norm is \cite[Lemma~2.4]{FLSZ}. The classical theorem has been formalised in Lean in the Carleson project \cite{Car} and, with explicit constants and for functions in weak $L^p$, in Tau Ceti \cite{Tau}; neither contains the asymptotic versions. Tau Ceti also contains approximation numbers of bounded operators (\texttt{ContinuousLinearMap.singularValue}), their description for operators which map a Hilbert basis to pairwise orthogonal vectors, and the Schatten ideals for $p\ge1$, while Mathlib contains finite-dimensional singular values (\texttt{LinearMap.singularValues}). Section~\ref{sec:schatten} does not use that development and proves what it needs directly.
+
+\subsection*{Formalisation}
+All numbered statements other than the remarks are proved in Lean~4 with Mathlib. The formal statements have no hypotheses beyond those stated in the text; the names of the Lean declarations are given after the statements. In Theorem~\ref{thm:sharp} (\texttt{theta\_optimal}) the linear operator is formalised over real scalars; the complex case follows by applying the same real-valued profile to complex-valued functions. The remarks are not formalised. The module names are \texttt{WeakNorm}, \texttt{Core}, \texttt{Interpolation}, \texttt{Quotient}, \texttt{Model}, \texttt{Sharpness}, \texttt{ApproxNumbers} and \texttt{Schatten}.
+
+\section{Setting and truncations}\label{sec:setting}
+
+\subsection*{Conventions}
+Functions on $X$ are strongly measurable up to a null set and have values in a normed space $E$. An operator $T$ assigns to a function $f\colon X\to E$ a function $Tf$ on $Y$ for whose values a modulus in $[0,\infty]$ is defined; so maximal operators are included. No measurability of $Tf$ is required; $\nu(\abs{Tf}>\lambda)$ is then the outer measure of the set. We only need the following hypotheses:
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:a} for $g\in L^q(\mu)$ and $h\in L^r(\mu)$ one has $\abs{T(g+h)}\le K(\abs{Tg}+\abs{Th})$ almost everywhere, with $0<K<\infty$;
+\item\label{it:b} $\norm{Tg}_{s,\infty}\le M_s\norm g_{L^s}$ for $g\in L^s(\mu)$ and $s\in\{q,r\}$, where $\norm\cdot_{\infty,\infty}=\norm\cdot_{L^\infty}$.
+\end{enumerate}
+Thus quasi-sublinearity is used for sums of two functions, and no inequality for infinite sums is assumed. The hypotheses of \cite[Theorem~3.1]{Hy26} imply \ref{it:a} and \ref{it:b}. All quasi-norms and limits take values in $[0,\infty]$. The theorems are stated for $f$ with $\norm f_{p,\infty}<\infty$, and then all quantities on the right-hand sides are finite. The limits are taken over the continuous parameter $\lambda$. We write $D_f(\lambda)=\mu(\abs f>\lambda)$.
+\leannote{\lean{tail}, \lean{weakFun}, \lean{weakNorm}, \lean{Endpoint}, \lean{Endpoint.filter}, \lean{lowerLimit}, \lean{upperLimit}, \lean{weakNormE}, \lean{IsWeakType}, \lean{IsQuasiSublinear}, \lean{theta}, \lean{splitConst}, \lean{interpConst}. Auxiliary: \lean{neBot_filter}, \lean{Endpoint.eventually_pos}, \lean{Endpoint.tendsto_mul}, \lean{weakFun_le_weakNorm}, \lean{lowerLimit_le_upperLimit}, \lean{upperLimit_le_weakNorm}, \lean{tail_antitone}, \lean{tail_le_of_weakFun_le}, \lean{weakFun_le_of_tail_le}}
+
+For $a>0$ let $f^a=f\1_{\{\abs f>a\}}$ and $f_a=f\1_{\{\abs f\le a\}}$, so that $f=f^a+f_a$.
+
+\begin{lemma}\label{lem:trunc}
+Let $0<q<p<r<\infty$, $a,b>0$ and $l,n\ge0$.
+\begin{enumerate}[label=(\roman*)]
+\item If $D_f(a)\le l$ and $D_f(t)\le t^{-p}n$ for all $t>b$, then
+$\displaystyle\int\abs{f^a}^q\,d\mu\le b^q\,l+\frac q{p-q}\,b^{q-p}\,n$.
+\item If $D_f(t)\le t^{-p}n$ for $0<t<a$, then
+$\displaystyle\int\abs{f_a}^r\,d\mu\le\frac r{r-p}\,a^{r-p}\,n$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We have $\int\abs g^s\,d\mu=\int_0^\infty st^{s-1}D_g(t)\,dt$. For $g=f^a$ we use $D_g(t)\le D_f(a)$ for $t\le b$ and $D_g(t)\le D_f(t)$ for $t>b$. For $g=f_a$ we use $D_g(t)\le D_f(t)$ for $t<a$ and $D_g(t)=0$ for $t\ge a$.
+\end{proof}
+\leannote{\lean{lintegral_high_le}, \lean{lintegral_low_le}, with \lean{high}, \lean{low}. Auxiliary: \lean{lintegral_Ioc_rpow}, \lean{lintegral_Ioi_rpow}, \lean{high_add_low}, \lean{aestronglyMeasurable_high}, \lean{aestronglyMeasurable_low}, \lean{enorm_high}, \lean{enorm_low}, \lean{tail_high_le}, \lean{tail_low_le}, \lean{tail_low_eq_zero}, \lean{lintegral_enorm_rpow}}
+
+\begin{lemma}\label{lem:split}
+Assume \ref{it:a} and \ref{it:b}, and let $f^a\in L^q$, $f_a\in L^r$ and $t>0$. If $r<\infty$, then
+\[
+\nu(\abs{Tf}>2Kt)\le\Bigl(\frac{M_q}t\Bigr)^q\int\abs{f^a}^q\,d\mu+\Bigl(\frac{M_r}t\Bigr)^r\int\abs{f_a}^r\,d\mu .
+\]
+If $r=\infty$ and $M_ra\le t$, this holds without the second term.
+\end{lemma}
+\begin{proof}
+Outside a null set, $\abs{Tf}>2Kt$ implies $\abs{T(f^a)}>t$ or $\abs{T(f_a)}>t$. The first term bounds $\nu(\abs{T(f^a)}>t)$, and similarly the second if $r<\infty$. If $r=\infty$, then $\abs{T(f_a)}\le M_ra\le t$ almost everywhere.
+\end{proof}
+\leannote{\lean{tail_operator_le}. Auxiliary: \lean{interpConst_ne_top}, \lean{tail_le_add}, \lean{tail_le_of_weakNorm_le}, \lean{IsWeakType.tail_le}, \lean{tail_eq_zero_of_essSup_le}, \lean{IsWeakType.tail_eq_zero}, \lean{enorm_low_le_ofReal}}
+
+If $\norm f_{p,\infty}<\infty$, the assumptions on $f^a$ and $f_a$ are satisfied for every $a>0$, by Lemma~\ref{lem:trunc}. The rest of the argument uses only the conclusion of Lemma~\ref{lem:split}; this will be needed for Schatten classes.
+\leannote{\lean{SplitBound}, \lean{splitBound_of_weakType}, \lean{memLp_high}, \lean{memLp_low}}
+
+\section{The interpolation theorem}\label{sec:proof}
+
+\begin{lemma}\label{lem:balance}
+Let $0<l\le n$, let $c$ be as in \eqref{eq:const} and $\theta$ as in \eqref{eq:theta}. There is $\alpha>0$, with $M_r\alpha\le1$ if $r=\infty$, such that for all $t>0$, with $a=\alpha t$ and $b=\frac nl\,a$,
+\[
+\Bigl(\frac{M_q}t\Bigr)^q\Bigl(b^qa^{-p}l^p+\frac q{p-q}b^{q-p}n^p\Bigr)+\Bigl(\frac{M_r}t\Bigr)^r\frac r{r-p}a^{r-p}n^p
+\le t^{-p}\,c\,\bigl(l^\theta n^{1-\theta}\bigr)^p ,
+\]
+where the second term is omitted if $r=\infty$.
+\end{lemma}
+\begin{proof}
+Since $b=\frac nla$, the first bracket equals $\frac p{p-q}a^{q-p}l^{p-q}n^q$. For $r<\infty$ let $\alpha=(l/n)^{(p-q)/(r-q)}$. Then $\alpha^{q-p}l^{p-q}n^q$ and $\alpha^{r-p}n^p$ are both equal to $l^{p\theta}n^{p(1-\theta)}$. For $r=\infty$ let $\alpha=\max(1,M_r)^{-1}$ and note that $l^{p-q}n^q=l^{p\theta}n^{p(1-\theta)}$. In both cases equality holds.
+\end{proof}
+\leannote{\lean{balance}. Auxiliary: \lean{lt_toReal}, \lean{splitConst_nonneg}, \lean{SplitBound.apply}, \lean{weakFun_mul_le}}
+
+\begin{theorem}\label{thm:lower}
+Under the assumptions of Theorem~\ref{thm:upper} and with the same constant $C=2Kc^{1/p}$,
+\[
+\lo_\omega(Tf)\le C\,\lo_\omega(f)^\theta\,\norm f_{p,\infty}^{1-\theta}
+\qquad\text{and}\qquad
+\norm{Tf}_{p,\infty}\le C\,\norm f_{p,\infty}.
+\]
+\end{theorem}
+\begin{proof}
+Let $N=\norm f_{p,\infty}$, $l>\lo_\omega(f)$ and $n=\max(N,l)$. Then $D_f(t)\le t^{-p}n^p$ for all $t$, and there are $a$ arbitrarily close to $\omega$ with $D_f(a)\le a^{-p}l^p$. For such $a$ and $t=a/\alpha$ the Lemmas~\ref{lem:trunc}, \ref{lem:split} and~\ref{lem:balance} give
+\[
+2Kt\,\nu(\abs{Tf}>2Kt)^{1/p}\le C\,l^\theta n^{1-\theta} .
+\]
+Hence $\lo_\omega(Tf)\le C\,l^\theta\max(N,l)^{1-\theta}$, and we let $l\downarrow\lo_\omega(f)$; here $0<\theta<1$ is used. If one takes $l=n>N$, then the estimate holds for every $t>0$, which gives the second inequality.
+\end{proof}
+\leannote{\lean{lowerLimit_interpolation}, \lean{weakNorm_interpolation}, \lean{SplitBound.lowerLimit_le}, \lean{SplitBound.weakNorm_le}, \lean{theta_pos}, \lean{theta_lt_one}}
+
+The first inequality is \eqref{eq:H1} and the second is the classical theorem.
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Let $N=\norm f_{p,\infty}$ and $l>\up_\omega(f)$, and let $\alpha$ be the number of Lemma~\ref{lem:balance} for $n=l$, so that $b=a=\alpha t$.
+
+Let $\omega=0$. There is $\kappa>0$ such that $D_f(s)\le s^{-p}l^p$ for $0<s<\kappa$. Let $a=\alpha t<\kappa$. We have $\abs{f^a}\le\abs{(f_\kappa)^a}+\abs{f^\kappa}$, and the two functions have disjoint supports. Since $D_{f_\kappa}(s)\le s^{-p}l^p$ for all $s>0$, Lemma~\ref{lem:trunc} applies to $f_\kappa$ and gives
+\[
+\int\abs{f^a}^q\,d\mu\le\frac p{p-q}\,a^{q-p}l^p+B,\qquad B=\int\abs{f^\kappa}^q\,d\mu<\infty .
+\]
+The bound for $f_a$ only involves $D_f(s)$ for $s<a<\kappa$. By Lemmas~\ref{lem:split} and~\ref{lem:balance}
+\[
+t^p\,\nu(\abs{Tf}>2Kt)\le c\,l^p+M_q^qB\,t^{p-q},
+\]
+and the last term tends to zero as $t\to0$, because $B$ does not depend on $t$.
+
+Let $\omega=\infty$. Now $D_f(s)\le s^{-p}l^p$ for $s\ge\kappa$, and for $a=\alpha t\ge\kappa$ the bound for $f^a$ only involves such $s$. If $r<\infty$, we use $\abs{f_a}\le\abs{(f^\kappa)_a}+\abs{f_\kappa}$ and $D_{f^\kappa}(s)\le s^{-p}l^p$ for all $s>0$, and obtain the additional term $M_r^rB'\,t^{p-r}$ with $B'=\int\abs{f_\kappa}^r\,d\mu<\infty$, which tends to zero as $t\to\infty$. If $r=\infty$, there is no term with $f_a$.
+
+In all cases $\up_\omega(Tf)\le 2Kc^{1/p}\,l$, and we let $l\downarrow\up_\omega(f)$.
+\end{proof}
+\leannote{\lean{SplitBound.upperLimit_le}, \lean{upperLimit_le_of_eventually}. Auxiliary: \lean{enorm_high_le}, \lean{enorm_low_le}, \lean{lintegral_rpow_le_add}}
+
+\begin{remark}\label{rem:one}
+The exponent one cannot be increased. For $0<l<1$ let $f=\1_{(0,1]}+l\,x^{-1/p}\1_{(1,\infty)}$ on $(0,\infty)$. Then $\norm f_{p,\infty}=1$ and $\up_0(f)=l$, so that $\up_0(f)\le C\up_0(f)^\Theta$ for all $l$ forces $\Theta\le1$. For $\omega=\infty$ one takes $f=l\,x^{-1/p}\1_{(0,1]}+l\1_{(1,l^{-p}]}$, for which $\norm f_{p,\infty}=1$ and $\up_\infty(f)=l$.
+\end{remark}
+
+\begin{remark}\label{rem:H}
+A simple example shows what the linear bound adds. Let $f=H$ on $(0,1]$ and $f(x)=x^{-1/p}$ for $x>1$, with $H\ge1$. Then $\up_0(f)=1$ and $\norm f_{p,\infty}=H$. A bound with $\Theta(0)<1$ permits $\up_0(Tf)$ to grow like $H^{1-\Theta(0)}$, whereas by Theorem~\ref{thm:upper} it is bounded independently of $H$.
+\end{remark}
+
+The following elementary lemma records the way in which the exponent $\theta$ is eliminated in \cite[Section~1.A]{Hy26}: one combines \eqref{eq:H1} with two linear comparisons.
+
+\begin{lemma}\label{lem:elim}
+Let $0<\theta<1$ and $A,a,b,B,c_1,c_2,c_3\in[0,\infty]$ with $A<\infty$. If $A\le c_1a$, $a\le c_2b^\theta B^{1-\theta}$ and $B\le c_3A$, then $A\le(c_1c_2c_3^{1-\theta})^{1/\theta}\,b$.
+\end{lemma}
+\begin{proof}
+If $A>0$, divide $A\le c_1c_2c_3^{1-\theta}b^\theta A^{1-\theta}$ by $A^{1-\theta}$.
+\end{proof}
+\leannote{\lean{le_of_le_rpow_mul}}
+
+\section{Upper limits and quotients}\label{sec:quotient}
+
+The next proposition is \cite[Lemma~3.18]{Hy26}, with the proof given there.
+
+\begin{proposition}\label{prop:quotient}
+Let $0<p<\infty$ and $\norm f_{p,\infty}<\infty$. Then
+\[
+\up_\omega(f)=\inf\bigl\{\norm{f-g}_{p,\infty}:\ \norm g_{p,\infty}<\infty,\ \up_\omega(g)=0\bigr\}.
+\]
+\end{proposition}
+
+\begin{lemma}\label{lem:absorb}
+Let $\abs G\le K(\abs U+\abs V)$ almost everywhere, with $K>0$, $\up_\omega(U)=0$ and $\norm V_{p,\infty}<\infty$. Then $\up_\omega(G)\le K\norm V_{p,\infty}$.
+\end{lemma}
+\begin{proof}
+For $\eps>0$ we have $\nu(\abs G>K(1+\eps)s)\le\nu(\abs U>\eps s)+\nu(\abs V>s)$. Multiply by $s^p$, take the upper limit as $s\to\omega$, and let $\eps\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:quotient}]
+If $\up_\omega(g)=0$, then $\up_\omega(f)\le\norm{f-g}_{p,\infty}$ by Lemma~\ref{lem:absorb} with $K=1$, $U=g$ and $V=f-g$. Conversely, let $g=f^\kappa$ if $\omega=0$ and $g=f_\kappa$ if $\omega=\infty$. Then $\up_\omega(g)=0$, and $\norm{f-g}_{p,\infty}$ is at most the supremum of $\lambda D_f(\lambda)^{1/p}$ over $\lambda<\kappa$ or $\lambda\ge\kappa$, respectively, which tends to $\up_\omega(f)$ as $\kappa\to\omega$.
+\end{proof}
+\leannote{\lean{quotient_eq_upperLimit}, \lean{upperLimit_le_of_le_add}, \lean{farPart}, \lean{nearPart}, \lean{farPart_add_nearPart}, \lean{exists_nearPart_le}, \lean{upperLimit_farPart}, \lean{weakNorm_farPart_le}, \lean{weakNorm_low_le}, \lean{weakNorm_high_le}}
+
+\begin{proposition}\label{prop:KA}
+Let $0<q<p<r\le\infty$, let $T$ satisfy \ref{it:b}, let $\abs{T(g+h)}\le K(\abs{Tg}+\abs{Th})$ almost everywhere for $g,h\in L^{p,\infty}(\mu)$, and let $\norm{Tg}_{p,\infty}\le A\norm g_{p,\infty}$ for $g\in L^{p,\infty}(\mu)$. Then $\up_\omega(Tf)\le KA\,\up_\omega(f)$ for $f\in L^{p,\infty}(\mu)$.
+\end{proposition}
+\begin{proof}
+Let $f=g+h$ with $g$ the truncation from the previous proof. For $\omega=0$ we have $g\in L^q$, hence $Tg\in L^{q,\infty}$ and $\up_0(Tg)=0$, because $\lambda\,\nu(\abs{Tg}>\lambda)^{1/p}\lesssim\lambda^{1-q/p}$. For $\omega=\infty$ we have $g\in L^r$ and $\up_\infty(Tg)=0$ for the same reason. By Lemma~\ref{lem:absorb}, $\up_\omega(Tf)\le K\norm{Th}_{p,\infty}\le KA\norm h_{p,\infty}$, and $\norm h_{p,\infty}$ is as close to $\up_\omega(f)$ as we wish.
+\end{proof}
+\leannote{\lean{upperLimit_le_mul_of_bound}, \lean{upperLimit_zero_eq_zero}, \lean{upperLimit_infty_eq_zero}}
+
+For linear and, more generally, sublinear operators $K=1$, and the constant is the norm of $T$ on $L^{p,\infty}$. This is the constant which the argument with the quotients in \cite{Hy26} gives for linear operators.
+
+\section{The extremal operator}\label{sec:model}
+
+Let $0<q<r\le\infty$ and $\varphi(y)=\min(y^{-1/q},y^{-1/r})$ for $y>0$, where $y^{-1/\infty}=1$. For a function $f$ on $X$ define
+\[
+Sf(x,y)=\varphi(y)f(x),\qquad (x,y)\in X\times(0,\infty),
+\]
+and let $X\times(0,\infty)$ carry the measure $\mu\otimes dy$. The operator $S$ is linear and does not depend on $p$.
+
+\begin{proposition}\label{prop:model}
+For every $f$ and $t>0$
+\begin{equation}\label{eq:modeltail}
+(\mu\otimes dy)(\abs{Sf}>t)=\int_X\Phi\Bigl(\frac{\abs{f}}t\Bigr)\,d\mu,\qquad
+\Phi(u)=\begin{cases}u^q,&u>1,\\ u^r,&u\le1,\ r<\infty,\\0,&u\le1,\ r=\infty,\end{cases}
+\end{equation}
+and $S$ is of weak types $(q,q)$ and $(r,r)$ with constants one.
+\end{proposition}
+\begin{proof}
+For $u>0$ and $r<\infty$ the inequality $\varphi(y)>1/u$ means $y<\min(u^q,u^r)=\Phi(u)$, and for $r=\infty$ it means $y<u^q$ and $u>1$. So $\{y:\varphi(y)>1/u\}$ has measure $\Phi(u)$, and \eqref{eq:modeltail} follows from Fubini's theorem. We have $\Phi(u)\le u^q$, and $\Phi(u)\le u^r$ if $r<\infty$, which gives $t^s(\mu\otimes dy)(\abs{Sf}>t)\le\norm f_{L^s}^s$ for $s=q$ and for $s=r<\infty$. If $r=\infty$, then $\abs{Sf(x,y)}\le\abs{f(x)}$.
+\end{proof}
+\leannote{\lean{model}, \lean{profile}, \lean{gauge}, \lean{halfLine}, \lean{tail_model}, \lean{model_weakType_left}, \lean{model_weakType_right}. Auxiliary: \lean{sigmaFinite_halfLine}, \lean{lt_rpow_neg_iff}, \lean{lt_profile_iff}, \lean{halfLine_profile}, \lean{profile_pos}, \lean{measurable_profile}, \lean{gauge_nonneg}, \lean{gauge_le_rpow_left}, \lean{gauge_le_rpow_right}, \lean{halfLine_section}, \lean{weakNorm_model_le}}
+
+\begin{proposition}\label{prop:extremal}
+Let $T$ satisfy \ref{it:a} and \ref{it:b} with $M_q=M_r=1$. Then for every $f$ and $t>0$
+\[
+\nu(\abs{Tf}>2Kt)\le(\mu\otimes dy)(\abs{Sf}>t).
+\]
+\end{proposition}
+\begin{proof}
+By \eqref{eq:modeltail} the right-hand side equals $t^{-q}\int\abs{f^t}^q\,d\mu+t^{-r}\int\abs{f_t}^r\,d\mu$, without the second term if $r=\infty$. If it is finite, Lemma~\ref{lem:split} with $a=t$ applies.
+\end{proof}
+\leannote{\lean{tail_le_tail_model}, \lean{isQuasiSublinear_of_linear}}
+
+Consequently $\lo_\omega(Tf)\le2K\lo_\omega(Sf)$, and similarly for $\up_\omega$ and $\norm\cdot_{p,\infty}$. The interpolation theorem for all normalised operators is equivalent, up to the factor $2K$, to its case $T=S$.
+
+\section{Optimality for lower limits}\label{sec:sharp}
+
+\begin{lemma}\label{lem:levels}
+Let $0<q<p<r\le\infty$, $b>1$ and $a>0$, and let $\mu(\abs f\ge a)\ge a^{-p}$ and $\mu(\abs f\ge a/b)\ge(a/b)^{-p}$. Then
+\[
+t\,(\mu\otimes dy)(\abs{Sf}>t)^{1/p}\ge b^{-\theta}\qquad\text{for all }t\in[a/b,a).
+\]
+\end{lemma}
+\begin{proof}
+Let $t=ab^{-\sigma}$ with $0<\sigma\le1$. Since $\Phi$ is increasing, \eqref{eq:modeltail} gives
+\[
+t^p(\mu\otimes dy)(\abs{Sf}>t)\ge t^p\,\Phi(a/t)\,a^{-p}=b^{-\sigma(p-q)} .
+\]
+If $r=\infty$, this is at least $b^{-(p-q)}=b^{-p\theta}$. If $r<\infty$, we also have, since $\frac{a}{bt}\le1$,
+\[
+t^p(\mu\otimes dy)(\abs{Sf}>t)\ge t^p\,\Phi\Bigl(\frac{a}{bt}\Bigr)\Bigl(\frac ab\Bigr)^{-p}=b^{-(1-\sigma)(r-p)} .
+\]
+One of the exponents $\sigma(p-q)$ and $(1-\sigma)(r-p)$ is at most their common value $\frac{(p-q)(r-p)}{r-q}=p\theta$ at $\sigma=\frac{r-p}{r-q}$.
+\end{proof}
+\leannote{\lean{le_weakFun_model}, \lean{gauge_mul_le_tail_model}, \lean{gauge_mono}}
+
+For $b>1$ let $f_b$ be the function on $(0,\infty)$ with
+\[
+f_b(x)=b^m\quad\text{for}\quad b^{-(m+1)p}<x\le b^{-mp},\qquad m\in\Z .
+\]
+This is, with $b=1/\delta$, the function $f_{p,\delta}$ of \cite[Example~3.22]{Hy26}.
+
+\begin{proposition}\label{prop:step}
+For $b>1$, $0<q<p<r\le\infty$ and both $\omega\in\{0,\infty\}$
+\[
+\norm{f_b}_{p,\infty}=1,\qquad \lo_\omega(f_b)=b^{-1},\qquad
+\lo_\omega(Sf_b)\ge b^{-\theta}=\lo_\omega(f_b)^\theta\,\norm{f_b}_{p,\infty}^{1-\theta} .
+\]
+\end{proposition}
+\begin{proof}
+The set $\{f_b\ge b^m\}=(0,b^{-mp}]$ has measure $(b^m)^{-p}$, and $\{f_b>t\}=\{f_b\ge b^m\}$ for $b^{m-1}\le t<b^m$. Hence $t\,\mu(f_b>t)^{1/p}=t/b^m\in[b^{-1},1)$ for these $t$. The supremum is one, and the value $b^{-1}$ is attained at $t=b^{m-1}$ for all $m\in\Z$. Every $t>0$ lies in one of the intervals $[b^{m-1},b^m)$, and Lemma~\ref{lem:levels} with $a=b^m$ gives the lower bound for $Sf_b$ at every level $t>0$, with a constant independent of $b$.
+\end{proof}
+\leannote{\lean{step}, \lean{weakNorm_step}, \lean{lowerLimit_step}, \lean{le_lowerLimit_model_step}, \lean{IsLacunary}, \lean{isLacunary_step}. Auxiliary: \lean{exists_between_powers}, \lean{IsLacunary.weakFun_eq}, \lean{IsLacunary.weakFun_le_one}, \lean{IsLacunary.inv_le_weakFun}, \lean{IsLacunary.one_le_weakNorm}, \lean{IsLacunary.lowerLimit_eq}, \lean{IsLacunary.le_lowerLimit_model}, \lean{measurable_step}, \lean{lt_iff_le_of_zpow}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+Take $X=(0,\infty)$ and $f=f_b$. For $\theta'>\theta$ we have $b^{-\theta}>C\,b^{-\theta'}$ if $b$ is sufficiently large.
+\end{proof}
+\leannote{\lean{exists_base}}
+
+The estimate \eqref{eq:H1} on $(0,\infty)$ is therefore sharp as far as the dependence on $\lo_\omega(f)$ and $\norm f_{p,\infty}$ is concerned: if $\lo_\omega(Tf)\le\Psi(\lo_\omega(f))$ for all normalised linear $T$ and all $f$ with $\norm f_{p,\infty}=1$, then $\Psi(\delta)\ge\delta^\theta$ for all $\delta\in(0,1)$.
+
+For sequences only the limit $\lambda\to0$ is of interest, since they are bounded if they are in $\ell^{p,\infty}$.
+
+\begin{theorem}\label{thm:seq}
+Theorem~\ref{thm:sharp} holds for $\omega=0$ also with the counting measure on $\N$ in place of the Lebesgue measure on the domain $(0,\infty)$, and with decreasing sequences $f$. The target is $\N\times(0,\infty)$.
+\end{theorem}
+\begin{proof}
+Let $B\ge2$ be an integer and $b=B^{1/p}$. The sequence with the value $b^{-k}$ for $B^{k-1}<n\le B^k$, $k\ge0$, satisfies $\#\{f\ge b^{-k}\}=B^k=(b^{-k})^{-p}$. The proof of Proposition~\ref{prop:step} applies to the levels $t<1$, and $\#\{f>t\}=0$ for $t\ge1$. Finally let $B\to\infty$.
+\end{proof}
+\leannote{\lean{theta_optimal_sequence}, \lean{stepSeq}, \lean{isLacunary_stepSeq}, \lean{weakNorm_stepSeq}}
+
+\section{Schatten classes}\label{sec:schatten}
+
+Let $H_1,H_2$ be Hilbert spaces over $\R$ or $\mathbb C$ and $A\colon H_1\to H_2$ a bounded operator. For $n\ge1$ let
+\[
+a_n(A)=\inf\{\norm{A-F}:\ \rank F<n\} .
+\]
+For $0<s<\infty$ let $\norm A_{S^s}=(\sum_na_n(A)^s)^{1/s}$, let $S^\infty$ be the space of compact operators with the operator norm, and let $\norm A_{S^{p,\infty}}=\sup_{n\ge1}n^{1/p}a_n(A)$. In the formalisation the index starts at zero, so that $a_n(A)$ is \mbox{\lean{approxNumber}~$A$~$(n-1)$}.
+
+The following theorem is \cite[Corollary~3.24]{Hy26} with the linear bound in (ii), which is stated there with the exponent $\Theta(0)$ of \eqref{eq:H2} (for linear $T$ the proof there gives the linear bound).
+
+\begin{theorem}\label{thm:schatten}
+Let $0<q<p<r\le\infty$, and let $T$ assign to bounded operators $A\colon H_1\to H_2$ functions on $Y$ such that \ref{it:a} and \ref{it:b} hold with $S^q$ and $S^r$ in place of $L^q(\mu)$ and $L^r(\mu)$. If $\norm A_{S^{p,\infty}}<\infty$, then with $C=2Kc^{1/p}$, $c$ as in \eqref{eq:const},
+\begin{enumerate}[label=(\roman*)]
+\item $\displaystyle\lo_0(TA)\le C\bigl(\liminf_{n\to\infty}n^{1/p}a_n(A)\bigr)^\theta\,\norm A_{S^{p,\infty}}^{1-\theta}$;
+\item $\displaystyle\up_0(TA)\le C\limsup_{n\to\infty}n^{1/p}a_n(A)$;
+\item $\up_\infty(TA)=0$.
+\end{enumerate}
+\end{theorem}
+\leannote{\lean{schatten_interpolation}, with \lean{approxNumber}, \lean{schattenNorm}, \lean{MemSchatten}, \lean{schattenWeakNorm}, \lean{IsSchattenWeakType}, \lean{IsSchattenQuasiSublinear}, \lean{scaled}}
+
+Lemmas~\ref{lem:adapted} and~\ref{lem:count} are the Schmidt representation of a compact operator and Allahverdiev's theorem equating approximation numbers and singular numbers \cite[Ch.~II, \S2]{GK}, \cite[\S2.11]{Pie}; they are stated in the form used below. We say that a Hilbert basis $(e_i)_{i\in I}$ of $H_1$ is \emph{adapted} to $A$ if the vectors $Ae_i$ are pairwise orthogonal.
+
+\begin{lemma}\label{lem:adapted}
+Every compact operator has an adapted basis.
+\end{lemma}
+\begin{proof}
+By the spectral theorem the eigenspaces of the compact self-adjoint operator $A^*A$ span a dense subspace. Combine orthonormal bases of the eigenspaces and use $\ip{Ae_i,Ae_j}=\ip{A^*Ae_i,e_j}$.
+\end{proof}
+\leannote{\lean{exists_orthogonal_basis}, \lean{isCompactOperator_of_approxNumber}, \lean{isCompactOperator_of_rank_le}, \lean{isCompactOperator_of_schattenWeakNorm}}
+
+\begin{lemma}\label{lem:count}
+Let $(e_i)$ be adapted to $A$. Then $\#\{n:a_n(A)>t\}=\#\{i:\norm{Ae_i}>t\}$ for all $t\ge0$. In particular $\norm A_{S^s}^s=\sum_i\norm{Ae_i}^s$ for $0<s<\infty$.
+\end{lemma}
+\begin{proof}
+If at least $n$ of the numbers $\norm{Ae_i}$ exceed $t$, let $c$ be the smallest of $n$ of them. An operator $F$ with $\rank F<n$ vanishes at a unit vector $x$ of the span of the corresponding $e_i$, and $\norm{A-F}\ge\norm{Ax}\ge c>t$. So $a_n(A)>t$. If at most $n-1$ of the numbers exceed $t$, let $F$ agree with $A$ on the corresponding $e_i$ and vanish on the others. Then $\rank F<n$ and $\norm{A-F}\le t$. The last statement follows from the formula for integrals of powers by distribution functions.
+\end{proof}
+\leannote{\lean{lt_approxNumber_iff}, \lean{tail_approxNumber}, \lean{schattenNorm_eq}, \lean{le_approxNumber}, \lean{approxNumber_card_le}. Auxiliary: \lean{nonempty_rank_le}, \lean{approxNumber_nonneg}, \lean{approxNumber_le}, \lean{approxNumber_antitone}, \lean{approxNumber_le_norm}, \lean{norm_sum_sq_of_orthogonal}, \lean{pairwise_basis}, \lean{norm_basis}, \lean{opNorm_le_of_orthogonal}, \lean{exists_eigenbasis}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:schatten}]
+Since $a_n(A)\to0$, the operator $A$ is compact. Let $(e_i)$ be adapted to $A$ and $f(i)=\norm{Ae_i}$ on the index set with counting measure. By Lemma~\ref{lem:count}, $f$ and the sequence $(a_n(A))$ have the same distribution function. For $a>0$ the set $\{f>a\}$ is finite. Let $A^a$ agree with $A$ on the $e_i$ with $f(i)>a$ and vanish on the others, and let $A_a=A-A^a$. The basis is adapted to both operators, and by Lemma~\ref{lem:count} $\norm{A^a}_{S^q}=\norm{f^a}_{\ell^q}$ and $\norm{A_a}_{S^r}=\norm{f_a}_{\ell^r}$ for $r<\infty$, while $\norm{A_a}\le a$. Hence the conclusion of Lemma~\ref{lem:split} holds for $TA$ and $f$, and the proofs in Section~\ref{sec:proof} apply. Since $f$ is bounded, $\up_\infty(f)=0$, which gives (iii). It remains to compare the two forms of the limits, for which we use the following lemma.
+\end{proof}
+\leannote{\lean{splitBound_schatten}, \lean{cut}, \lean{cut_basis}, \lean{rank_cut_le}, \lean{orthogonal_cut}, \lean{orthogonal_sub_cut}}
+
+\begin{lemma}\label{lem:decreasing}
+Let $(a_n)_{n\ge1}$ be a decreasing sequence with $a_n\to0$, and let $D(t)=\#\{n:a_n>t\}$. Then
+\[
+\sup_{t>0}tD(t)^{\frac1p}\le\sup_nn^{\frac1p}a_n,\quad
+\liminf_{t\to0}tD(t)^{\frac1p}\le\liminf_{n\to\infty}n^{\frac1p}a_n,\quad
+\limsup_{t\to0}tD(t)^{\frac1p}\le\limsup_{n\to\infty}n^{\frac1p}a_n .
+\]
+\end{lemma}
+\begin{proof}
+If $n=D(t)\ge1$, then $t<a_n$ and $tD(t)^{1/p}\le n^{1/p}a_n$. This gives the first inequality, and the third, because $tD(t)^{1/p}\to0$ along those $t$ for which $D(t)$ stays bounded. If all $a_n$ are positive, then $D(a_n)<n$ and $a_nD(a_n)^{1/p}\le n^{1/p}a_n$, which gives the second inequality. If some $a_n$ vanishes, $D$ is bounded and the left-hand side of the second inequality is zero.
+\end{proof}
+\leannote{\lean{weakNorm_le_scaled}, \lean{lowerLimit_le_scaled}, \lean{upperLimit_le_scaled}. Auxiliary: \lean{exists_count}, \lean{weakFun_count}, \lean{weakFun_le_scaled}, \lean{eventually_const_mul_lt}, \lean{tendsto_zero_of_scaled}}
+
+Equality holds in Lemma~\ref{lem:decreasing}, see the proof of \cite[Corollary~3.24]{Hy26}, but it is not needed.
+
+\begin{remark}\label{rem:schatten}
+For $q\ge1$ the exponent $\theta$ in Theorem~\ref{thm:schatten}(i) is optimal for linear operators on Schatten classes of an infinite-dimensional separable Hilbert space $H$. Let $(h_n)$ be an orthonormal basis of $H$ and $\Delta A=(\ip{Ah_n,h_n})_n$. For $1\le s\le\infty$ we have $\norm{\Delta A}_{\ell^s}\le\norm A_{S^s}$. Indeed, if $A=\sum_ia_i\ip{\cdot,u_i}v_i$ is a singular value decomposition, then $\abs{\ip{Ah_n,h_n}}\le\sum_iw_{in}a_i$ with $w_{in}=\abs{\ip{h_n,u_i}\ip{v_i,h_n}}$, where $\sum_iw_{in}\le1$ and $\sum_nw_{in}\le1$ by the Cauchy--Schwarz and Bessel inequalities, and the claim follows from Jensen's inequality. If $S$ is the operator of Theorem~\ref{thm:seq}, then $S\Delta$ is of weak types $(q,q)$ and $(r,r)$ with constants one, and for the diagonal operator $A$ with the entries of the sequence $f$ we have $a_n(A)=f(n)$ and $S\Delta A=Sf$. Theorem~\ref{thm:seq} and the equality of the limits in the two forms give the claim. For $q<1$ the map $\Delta$ is not bounded from $S^q$ to $\ell^{q,\infty}$, as projections onto the span of $h_1+\dots+h_N$ show, and we do not know whether $\theta$ is optimal on Schatten classes in this range.
+\end{remark}
+
+\section{Numerical checks}
+A script accompanying the formalisation evaluates \eqref{eq:modeltail} for eight triples $(q,p,r)$, among them triples with $q<1$ and with $r=\infty$, and runs six groups of tests: the measure of the level sets of $\varphi$, the weak type bounds, the lower bound of Proposition~\ref{prop:step} at all levels of one period, the identity in Lemma~\ref{lem:balance}, the independence of $H$ in Remark~\ref{rem:H}, and the level-set counts for the step sequences of Theorem~\ref{thm:seq}. Four of these tests contain a control with a wrong exponent. The computations are in floating-point arithmetic and are not part of a proof.
+
+\begin{thebibliography}{9}
+\bibitem{Car} F. van Doorn et al., \emph{Formalization of a generalized Carleson's theorem}, Lean library, \url{https://github.com/fpvandoorn/carleson}, revision \texttt{e91a52f}, accessed 22 December 2026.
+\bibitem{FLSZ} Z. Fan, J. Li, F. Sukochev and D. Zanin, \emph{Spectral asymptotic formula for Bessel--Riesz transform commutators}, Int. Math. Res. Not. IMRN (2026), no.~11, Paper No.~rnag100, doi:10.1093/imrn/rnag100, arXiv:2411.14928.
+\bibitem{GK} I. C. Gohberg and M. G. Kre\u{\i}n, \emph{Introduction to the Theory of Linear Nonselfadjoint Operators}, Translations of Mathematical Monographs, vol.~18, American Mathematical Society, Providence, RI, 1969.
+\bibitem{Hy26} T. Hyt\"onen, \emph{Rough spectral asymptotics for commutators of general singular integrals}, arXiv:2609.30961v1 (2026).
+\bibitem{HNVW1} T. Hyt\"onen, J. van Neerven, M. Veraar and L. Weis, \emph{Analysis in Banach spaces. Vol. I. Martingales and Littlewood--Paley theory}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~63, Springer, Cham, 2016.
+\bibitem{Pie} A. Pietsch, \emph{Eigenvalues and $s$-Numbers}, Cambridge Studies in Advanced Mathematics, vol.~13, Cambridge University Press, Cambridge, 1987.
+\bibitem{Tau} The TauCeti contributors, \emph{TauCeti}, Lean library, \url{https://github.com/TauCetiProject/TauCeti}, revision \texttt{0147d86}, accessed 22 December 2026.
+\end{thebibliography}
+\end{document}
